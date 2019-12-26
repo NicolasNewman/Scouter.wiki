@@ -6,11 +6,11 @@ This wiki serves as the central source of information for how to install, config
 
 - [Overview](#overview)
 - Setup
-  - [Installation]()
-  - [Network Configuration]()
-  - [Running at Competition]()
-- [Contributing]()
-  - [Project Structure]()
+  - [Installation](https://github.com/NicolasNewman/Scouter/wiki/Installation)
+  - [Network Configuration](https://github.com/NicolasNewman/Scouter/wiki/Network-Configuration#network-configuration)
+  - [Running at Competition](https://github.com/NicolasNewman/Scouter/wiki/Running)
+- [Contributing](https://github.com/NicolasNewman/Scouter/wiki/Contributing#contributing)
+  - [Project Structure](https://github.com/NicolasNewman/Scouter/wiki/Structure#project-structure)
 
 ## Overview
 
