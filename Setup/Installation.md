@@ -8,7 +8,7 @@ In order to install and run Scouter, there are some required tools and software 
    1. MongoDB Compas (Optional)
 4. Scouter
 
-> Note: these steps only need to be performed on the device running the server, not the devices of connecting users connecting.
+> Note: these steps only need to be performed on the device running the server, not the devices of connecting users.
 
 ## Table of Contents
 
@@ -43,7 +43,7 @@ Yarn is a package manager for NodeJS which allows Scouter to download required d
 Navigate to Yarn's [homepage](https://yarnpkg.com/) and click the blue "Install Yarn" button.
 ![Image of Yarn's homepage](img/Setup/Installation/yarn-1.png)
 
-On the next page, select your operating system and verify that "stable" is selected for the version (the exact version doesn't matter).
+On the next page, select your operating system and verify that "stable" is selected for the version (the exact version doesn't matter). Once selected, click the download button
 ![Image of Yarn's download page](img/Setup/Installation/yarn-2.png)
 
 ## Installing MongoDB
