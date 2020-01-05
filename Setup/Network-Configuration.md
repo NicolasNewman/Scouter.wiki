@@ -12,13 +12,6 @@ In order to start scouting, there are a couple of physical things that need to b
 - [Connecting devices](#connecting-devices)
 - [Host Configuration](#host-configuration)
 
-
-
-
-
-
-
-
 ## Acquiring Hardware
 
 ### Ethernet Cables
@@ -36,11 +29,12 @@ If your team is using devices such as Chromebooks, tablets, or phones for the cl
 ## Connecting Devices
 
 Once all components have been collected, you can begin to connect everything together. Connect all devices as shown in this network diagram:
+
 ![Image of network diagram](img/Setup/NetworkConfiguration/Scouting.jpg)
 
 ## Host configuration
 
 In order for the clients to be able to connect to the host, the host needs its Ethernet adapter to be modified. This can be accomplished by pressing the Windows key and typing "view network connections." Find the Ethernet adapter (or USB adapter) in the list of adapters and right click and select properties. Double click on Internet Protocol Version 4 (TCP/IPv4) and select "Use the following IP address". Type in 192.168.1.100 for the IP address, 255.255.255.0 for the subnet mask, and 192.168.1.1 for the default gateway. Select OK and you're all set for the host device.
-> Note: This could potentially make your device unable to connect via Ethernet to the Internet, so make sure to change these settings back to automattically obtain an IP address
+> Note: This could potentially make your device unable to connect via Ethernet to the Internet, so make sure to change these settings back to automattically obtain an IP address if you want to connect to the Internet again.
 
 
