@@ -5,8 +5,8 @@ In order to install and run Scouter, there are some required tools and software 
 1. NodeJS
 2. Yarn
 3. MongoDB
-   1. MongoDB Compas (Optional)
-4. Scouter
+4. MongoDB Compas (Optional)
+5. Scouter
 
 > Note: these steps only need to be performed on the device running the server, not the devices of connecting users.
 
