@@ -34,5 +34,5 @@ If your team is using devices such as Chromebooks, tablets, or phones for the cl
 ## Connecting Devices
 
 Once all components have been collected, you can begin to connect everything together. Connect all devices as shown in this network diagram:
-![Image of network diagram](https://imgur.com/a/szRLzz8)
+![Image of network diagram](img/Setup/Network Configuration/Scouting.jpg)
 
