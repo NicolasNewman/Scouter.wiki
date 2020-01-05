@@ -31,3 +31,27 @@ Navigate to NodeJS's [homepage](https://nodejs.org/) and download any version >=
 
 > Homepage of NodeJS as of 1/2020.
 > Note: the homepage should automatically detect your OS and show the proper version
+
+## Installing Yarn
+
+### What is it?
+
+Yarn is a package manager for NodeJS which allows Scouter to download required dependancies. Yarn is needed because the node_modules of the web-server are not included with the installer. This was decided due to significantly decreasing the compile time of Scouter and preventing lower-end devices from bottlenecking due to copying large amounts of files on install.
+
+### Installing
+
+Navigate to Yarn's [homepage](https://yarnpkg.com/) and click the blue "Install Yarn" button.
+![Image of Yarn's homepage](img/Setup/Installation/yarn-1.png)
+
+On the next page, select your operating system and verify that "stable" is selected for the version (the exact version doesn't matter).
+![Image of Yarn's download page](img/Setup/Installation/yarn-2.png)
+
+## Installing MongoDB
+
+### What is it?
+
+MongoDB is a database management system which is capable of storing large amounts of information. All of the information that the scouts record is put in this database.
+
+### Installing
+
+## (Optional) Installing MongoDB Compas
