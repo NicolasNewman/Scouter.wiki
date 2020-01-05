@@ -13,9 +13,15 @@ In order to install and run Scouter, there are some required tools and software 
 ## Table of Contents
 
 - [Overview](#overview)
-- [Installing NodeJS](#Installing-NodeJS)
+- [Installing NodeJS](#installing-nodejs)
   - [What is it?](#what-is-it)
   - [Installing](#installing)
+- [Installing Yarn](#installing-yarn)
+  - [What is it?](#what-is-it-1)
+  - [Installing](#installing-1)
+- [Installing MongoDB](#installing-mongodb)
+  - [What is it?](#what-is-it-2)
+  - [Installing](#installing-2)
 
 ## Installing NodeJS
 
