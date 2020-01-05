@@ -27,4 +27,4 @@ NodeJS is a JavaScript runtime environment that allows the language to be run on
 
 Navigate to NodeJS's [homepage](https://nodejs.org/) and download any version >= v12. To minimize any issues caused by changes in newer versions, it is perfered that v12.x.x is installed.
 
-![Image of download button](../img/Setup/Installation/nodejs-1.png)
+![Image of download button](img/Setup/Installation/nodejs-1.png)
