@@ -22,6 +22,7 @@ In order to install and run Scouter, there are some required tools and software 
 - [Installing MongoDB](#installing-mongodb)
   - [What is it?](#what-is-it-2)
   - [Installing](#installing-2)
+  - [Installing Compass](#mongodb-compass-optional)
 
 ## Installing NodeJS
 
