@@ -38,6 +38,12 @@ Navigate to NodeJS's [homepage](https://nodejs.org/) and download any version >=
 > Homepage of NodeJS as of 1/2020.
 > Note: the homepage should automatically detect your OS and show the proper version
 
+Once you launch the installer, make sure you install the tools for native modules
+
+![Image of download button](img/Setup/Installation/nodejs-2.png)
+
+> Screen asking if you want to install the native modules on Windows. Should be similar for other OS
+
 ## Installing Yarn
 
 ### What is it?
@@ -60,4 +66,16 @@ MongoDB is a database management system which is capable of storing large amount
 
 ### Installing
 
-## (Optional) Installing MongoDB Compas
+Navigate to MongoDB community's [homepage](https://www.mongodb.com/download-center/community) and select your version (>= 4.x.x) and OS and then download the installer.
+
+![Image of MongoDB's download page](img/Setup/Installation/mongodb-1.png)
+
+> Homepage of MongoDB as of 1/2020
+
+Once the installer is opened, select the "Complete" version and if on Windows, install as a service.
+
+### MongoDB Compass (Optional)
+
+While installing MongoDB, you will see a screen asking if you would like to MongoDB Compas. It is highly recommended that you do. Compass allows easier access and modification of the database, which can be helpful if you need to remove certain data, such as a match that is being replayed.
+
+![Image of the screen asking to install Compass](img/Setup/Installation/mongodb-2.png)
