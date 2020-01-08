@@ -4,7 +4,7 @@ Every team has different data they want to collect, and to account for that, the
 
 ## Meerkat
 
-Meerkat is designed to be a simple markup language that easily lets people without programming knowledge easily specify what information they want, which is then generated into the necessary code. Unfortunetly, it will not be available until the 1.0 release of Scouter
+Meerkat is designed to be a simple markup language that easily lets people without programming knowledge specify what information they want. The Meerkat file is then generated into the necessary code. Unfortunetly, it will not be available until the 1.0 release of Scouter
 
 ### Example Meerkat file
 
