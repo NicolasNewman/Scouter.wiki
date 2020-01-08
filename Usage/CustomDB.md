@@ -32,13 +32,9 @@ Since Meerkat is currently not developed yet, teams will need to make slight mod
 
 The files that need to be modified can be found in the app's resource directory. On Windows, this will be: `C:\Users\{Username}\AppData\Local\Programs\scouter\resources`. On macOS, it can be found under `TODO: Test on a mac and find it's location`
 
-### Making the changes
+## matchModel.ts
 
-In the projects resource directory, there should be a folder called _server_ and _client_
-
-#### matchModel.ts
-
-In the Server directory, navigate to `server/src/models/matchModel.ts` and open the file. There should be a variable called _matchSchema_ that looks similar to this:
+In the server directory, navigate to `server/src/models/matchModel.ts` and open the file. There should be a variable called _matchSchema_ that looks similar to this:
 
 ```ts
 const matchSchema = new Schema({
@@ -72,15 +68,15 @@ nameOfStatistic: {
 }
 ```
 
-The type property must be one of the following: **Number**, **String**, **Boolean** (this is case sensitive). In order to decide which one to use, follow his simple flowchart:
+The type property must be one of the following: **Number**, **String**, **Boolean** (this is case sensitive). In order to decide which one to use, follow this simple flowchart:
 
 - Is the statistic a number such as 2, -5, 3.14, or 100000?
   - Yes: Use Number
-  - No: Can the statistic be described as yes/no, true/false, or 1/0? (such as did the robot reach hab level 1 in terms of Destination Deep Space)
+  - No: Can the statistic be described as yes/no, true/false, or 1/0? (such as did the robot reach hab level 1 or climb at the end)
     - Yes: Use Boolean
     - No: Use String (which is essentially a sequence of text, such as a sentence)
 
-#### Examples
+### Examples
 
 Here are a few examples:
 
@@ -116,6 +112,10 @@ const matchSchema = new Schema({
     type: Number,
     required: [true, "A match must have a number!"]
   },
+  team: {
+    type: ObjectId,
+    ref: "Team"
+  },
   r2Ball: {
     type: Number
   },
@@ -129,3 +129,176 @@ const matchSchema = new Schema({
 ```
 
 Notice how each property for a statistic has a comma at the end (`},`) so long as it's not the last one in the list.
+
+> NOTE: You can use a site such as [this](https://esprima.org/demo/validate.html) to make sure your code has valid syntax
+
+## data.ts
+
+In the client directory, navigate to `client/src/reducers/data.ts` and open the file. There should be a interface called IMatch that looks similar to this:
+
+```ts
+export interface IMatch {
+  csHatch: number;
+  csCargo: number;
+  r1Hatch: number;
+  r2Hatch: number;
+  r3Hatch: number;
+  r1Cargo: number;
+  r2Cargo: number;
+  r3Cargo: number;
+  l1Hab: boolean;
+  l2Hab: boolean;
+  l3Hab: boolean;
+}
+```
+
+The IMatch interface needs to contain all of the statistics that were defined in the previous file. However, unlike the previous file where each statistic was assigned to an object with a type property, these statistics are directly assigned the type.
+
+> NOTE: Unlike the previous types, which had the first letter in uppercase, these are all lowercase.
+
+### Example
+
+Using the example from the previous file, IMatch should then be:
+
+```ts
+export interface IMatch {
+  r2Ball: number;
+  l2Platform: boolean;
+  observations: string;
+}
+```
+
+> NOTE: Notice that matchNumber and team shouldn't be defined here.
+
+## matchDataCompiler.ts
+
+In the client directory, navigate to `client/src/helper/matchDataCompiler.ts` and open the file. There should be a function called generateMatchData that looks similar to this:
+
+```ts
+function generateMatchData(defaultNum: number): IMatch {
+  return {
+    csHatch: defaultNum,
+    csCargo: defaultNum,
+    r1Hatch: defaultNum,
+    r2Hatch: defaultNum,
+    r3Hatch: defaultNum,
+    r1Cargo: defaultNum,
+    r2Cargo: defaultNum,
+    r3Cargo: defaultNum
+  };
+}
+```
+
+This function is used to initalize the numerical statistics to a default number (to aid in calculating things like the minimum, maximum, average, etc).
+
+### Example
+
+To make the necessary changes, take all of your statistis that are of type **number** and assign them to the parameter defaultNum. Using the on-going example, this would look like:
+
+```ts
+function generateMatchData(defaultNum: number): IMatch {
+  return {
+    r2Ball: defaultNum
+  };
+}
+```
+
+> NOTE: While the previous examples had the statistics r2Ball, l2Platform, and observations, we only define r2Ball here since that is the only one of type **number**.
+
+## DataForm.tsx
+
+Finally, in the client directory, navigate to `client/src/components/RouterComponents/DataInput/DataInputFormComponents/DataForm.tsx` and open the file. Inside of the DataForm class, there should be a method called **render()**
+
+```tsx
+ render() {
+    const { getFieldDecorator } = this.props.form;
+    return (
+      <Form className="data__form" onSubmit={this.handleSubmit}>
+        <Form.Item label="Cargo Ship Hatches:">
+          {getFieldDecorator("csHatch", {})(<Input />)}
+        </Form.Item>
+        <Form.Item label="Cargo Ship Cargo:">
+          {getFieldDecorator("csCargo", {})(<Input />)}
+        </Form.Item>
+        <Form.Item label="Rocket L1 Hatches:">
+          {getFieldDecorator("r1Hatch", {})(<Input />)}
+        </Form.Item>
+        <Form.Item label="Rocket L2 Hatches:">
+          {getFieldDecorator("r2Hatch", {})(<Input />)}
+        </Form.Item>
+        <Form.Item label="Rocket L3 Hatches:">
+          {getFieldDecorator("r3Hatch", {})(<Input />)}
+        </Form.Item>
+        <Form.Item label="Rocket L1 Cargo:">
+          {getFieldDecorator("r1Cargo", {})(<Input />)}
+        </Form.Item>
+        <Form.Item label="Rocket L2 Cargo:">
+          {getFieldDecorator("r2Cargo", {})(<Input />)}
+        </Form.Item>
+        <Form.Item label="Rocket L3 Cargo:">
+          {getFieldDecorator("r3Cargo", {})(<Input />)}
+        </Form.Item>
+        <Form.Item>
+          <Button className="" type="primary" htmlType="submit">
+            Submit
+          </Button>
+        </Form.Item>
+      </Form>
+    );
+  }
+```
+
+This file creates the form that the scouts enter the data into. Every render function, at the bare minimum, should contain:
+
+```tsx
+render() {
+  const { getFieldDecorator } = this.props.form;
+  return (
+    <Form className="data__form" onSubmit={this.handleSubmit}>
+      <Form.Item>
+        <Button className="" type="primary" htmlType="submit">
+          Submit
+        </Button>
+      </Form.Item>
+    </Form>
+  )
+}
+```
+
+For each statistic that was defined in the matchModel, the following should be added inside the **<Form>** component:
+
+```tsx
+<Form.Item label="The label for the input:">
+  {getFieldDecorator("statisticName", {})(<Input />)}
+</Form.Item>
+```
+
+### Example
+
+Using the on-going example, the resulting form would look like:
+
+TODO: boolean fields
+
+```tsx
+render() {
+  const { getFieldDecorator } = this.props.form;
+  return (
+    <Form className="data__form" onSubmit={this.handleSubmit}>
+      <Form.Item label="Rocket Level 2 Balls:">
+        {getFieldDecorator("r2Ball", {})(<Input />)}
+      </Form.Item>
+      <Form.Item label="Level 2 Platform:">
+        {getFieldDecorator("l2Platform", {})(<Input />)}
+      </Form.Item>
+      <Form.Item label="Observations / Comments">
+        {getFieldDecorator("observations", {})(<Input />)}
+      </Form.Item>
+      <Form.Item>
+        <Button className="" type="primary" htmlType="submit">
+          Submit
+        </Button>
+      </Form.Item>
+    </Form>
+  )
+}
+```
