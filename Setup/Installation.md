@@ -23,6 +23,7 @@ In order to install and run Scouter, there are some required tools and software 
   - [What is it?](#what-is-it-2)
   - [Installing](#installing-2)
   - [Installing Compass](#mongodb-compass-optional)
+- [Installing Scouter](#installing-scouter)
 
 ## Installing NodeJS
 
@@ -80,3 +81,11 @@ Once the installer is opened, select the "Complete" version and if on Windows, i
 While installing MongoDB, you will see a screen asking if you would like to MongoDB Compas. It is highly recommended that you do. Compass allows easier access and modification of the database, which can be helpful if you need to remove certain data, such as a match that is being replayed.
 
 ![Image of the screen asking to install Compass](img/Setup/Installation/mongodb-2.png)
+
+## Installing Scouter
+
+To install Scouter, navigate to this repo's [releases](https://github.com/NicolasNewman/Scouter/releases) and download the latest version for your platform.
+
+Once downloaded, launch the installer.
+
+> Note: On the first launch, Scouter will open a command line window to install it's required NPM dependencies (hence why we installed NodeJS and Yarn). This requires an internet connection but only needs to be done once.
