@@ -5,36 +5,30 @@ In order to start scouting, there are a couple of physical things that need to b
 ## Table of Contents
 
 - [Overview](#overview)
-- [Acquiring Hardware](#acquiring-hardware)
-	- [Ethernet Cables](#ethernet-cables)
-	- [Network Switch](#network-switch)
-	- [(Optional) Ethernet to USB Adapters](#ethernet-to-usb-adapters) // Help me with formatting here
+- [Acquiring Hardware](#acquiring-hardware) - [Ethernet Cables](#ethernet-cables) - [Network Switch](#network-switch) - [(Optional) Ethernet to USB Adapters](#ethernet-to-usb-adapters) // Help me with formatting here
 - [Connecting devices](#connecting-devices)
 - [Host Configuration](#host-configuration)
 
 ## Acquiring Hardware
 
-### Ethernet Cables
-
-Ethernet cables can be picked up for cheap from amazon or similar retailer. The type of Ethernet (cat-5, cat-6, etc) does not matter, but the length should be considered. This can be different for each team, but the minimum (if the scouts are packed in in a block taking up two rows of bleachers) would probably be 6 feet. 10-12 feet is what we recommend. You don't want the cables to be too taunt or too loose as they can be a tripping hazard in the stands. 7 Ethernet cables will be needed for this configuration.
-
 ### Network Switch
 
-A simple unmanaged networks switch such as [this](https://www.amazon.com/Ethernet-Splitter-Optimization-Unmanaged-TL-SG108/dp/B00A121WN6/ref=sr_1_4?keywords=network+switch&qid=1578250431&refinements=p_n_feature_keywords_two_browse-bin%3A7306161011&rnid=5102031011&s=pc&sr=1-4) would suffice. It does not really matter which brand the switch is, but it has to have atlease 7 ports for the configuration to work.
+A network switch is also needed in order to connect the computers together. If you decide to pick your own, keep in mind that you need one port per scout (including the host) and that switches require a power source. To remedy the powersource, a USB powered switch can be used so it can be powered by a laptop. Unfortunetly, USB powered switches are limited to 5 ports so two will most likely be needed. Personally, we recommend [this](https://www.amazon.com/gp/product/B06XQSW7Z6/) switch from amazon.
 
-### (Optional) Ethernet to USB Adapters
+### Ethernet Cables
 
-If your team is using devices such as Chromebooks, tablets, or phones for the client devices (the devices the scouters will be soutinig on) you will need 6 USB to Ethernet adapters. This is because those devices don't have a built-in Ethernet port. A simple USB to Ethernet adapter can be found [here](https://www.amazon.com/UGREEN-Ethernet-Adapter-Nintendo-Chromebook/dp/B00MYT481C/ref=sr_1_5?keywords=usb+to+ethernet+adapter&qid=1578252981&sr=8-5). Again, it does not matter what brand, just that is is similar to the device shown. Assuming that the host device (the device running the webserver) has an Ethernet port, then 6 adapters will be needed, otherwise, you will need an additional adapter. 
+To actually connect the computers, ethernet cabales are needed. They can be picked up for cheap from amazon or similar retailer. The type of Ethernet (cat-5, cat-6, etc) does not matter, but the length should be considered. This can be different for each team, but the minimum (if the scouts are packed in in a block taking up two rows of bleachers) would probably be 6 feet. 10-12 feet is what we recommend. You don't want the cables to be too taunt or too loose as they can be a tripping hazard in the stands. You will need one cable per device (and another if you are using a 5 port switch with 6+ devices, to connect the two switches together).
+
+#### Ethernet to USB Adapters
+
+Note that if the devices connecting to the scouting system don't have ethernet ports, such as thin laptops or most chromebooks, an Ethernet to USB adapter will also be needed. Interestingly, some mobile phones have adapters that could potentially allow them to also connect, but this hasn't been tested by us.
 
 ## Connecting Devices
 
-Once all components have been collected, you can begin to connect everything together. Connect all devices as shown in this network diagram:
+Once all components have been collected, you can begin to connect everything together. Connect all devices as shown in this network diagram: TODO ADD ACTUAL IMAGE OF HARDWARE
 
 ![Image of network diagram](img/Setup/NetworkConfiguration/Scouting.jpg)
 
 ## Host configuration
 
-In order for the clients to be able to connect to the host, the host needs its Ethernet adapter to be modified. This can be accomplished by pressing the Windows key and typing "view network connections." Find the Ethernet adapter (or USB adapter) in the list of adapters and right click and select properties. Double click on Internet Protocol Version 4 (TCP/IPv4) and select "Use the following IP address". Type in 192.168.1.100 for the IP address, 255.255.255.0 for the subnet mask, and 192.168.1.1 for the default gateway. Select OK and you're all set for the host device.
-> Note: This could potentially make your device unable to connect via Ethernet to the Internet, so make sure to change these settings back to automattically obtain an IP address if you want to connect to the Internet again.
-
-
+Once everything is connected, the host needs to be configured to a static IP. Continue [here](https://github.com/NicolasNewman/Scouter/wiki/dhcp) to learn how.
