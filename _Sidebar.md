@@ -1,6 +1,6 @@
 **Quick Navigation**
 
-- [Home](#overview)
+- [Home](https://github.com/NicolasNewman/Scouter/wiki)
 - Setup
   - [Installation](https://github.com/NicolasNewman/Scouter/wiki)
   - [Network Configuration](https://github.com/NicolasNewman/Scouter/wiki/Network-Configuration#network-configuration)
