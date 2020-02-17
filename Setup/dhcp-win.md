@@ -29,7 +29,7 @@ To configure the DHCP server, navigate to: `C:\Users\{Username}\AppData\Local\Pr
 
 1. The first screen will ask you to select the network adapter to run the server on. Assuming you have already correctly set the static address, select the adapter that shows _192.168.0.1_.
 
-![Image of the first step](img/Setup/Dhcp/dhcp-win-3.png)
+![Image of the first step](img/Setup/Dhcp/dhcp-win-4.png)
 
 2. The following screens can be left as their defaults until you get to one labeled _Writing the INI file_. For this screen, select _Write INI file_ and then click next.
 3. On the final screen, there will be numerous buttons. For now, this can be closed.
