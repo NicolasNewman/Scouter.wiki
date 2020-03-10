@@ -12,9 +12,37 @@ Specific details of each module are listed below:
 
 Core packages: Express, SocketIO, and Mongoose
 
+The server is actually comprised of two seperate servers. One is controlled with Express and is the default that is accessed when a user enters in the URL with no port. This server uses Express to handle the routing. The routes are specifically involved with serving the compiled site and interfacing with the Database via a CRUD API. The other server, located on port 4000, is controlled with SocketIO and handles communication with specific connected users or communication from one user to another. Some of the functionality SocketIO handles is admin authentication, assigning users to their scouting target, and maintaining the time left in a match.
+
+### Server Structure
+
+The file structure of the server module is outlined below:
+
+```js
+📦src
+┣ 📂controllers // contains the code that handles the logic implementation for a route
+┃ ┣ 📜*Controller.ts
+┣ 📂models // contains the schemas for the MongoDB database
+┃ ┣ 📜*Model.ts
+┣ 📂routes // contains the Express sub-route definitions for an route defined in server.ts
+┃ ┣ 📜*Routes.ts
+┣ 📂socket
+┃ ┗ 📜socketController.ts // class that handles the SocketIO communication events with clients
+┣ 📂srv
+┃ ┣ 📜main.ts // initializes and starts the server
+┃ ┗ 📜server.ts // class for the server itself. Handles MongoDB authentication, SocketIO initializing, and routes that serve the client site
+┗ 📂utils
+┃ ┣ 📜catchAsync.ts // utility function for error handling with the controllers
+┃ ┣ 📜dataCompiler.ts // compiles the data in the database into a CSV file for external use
+┃ ┣ 📜error.ts // class for express middleware handler
+┃ ┣ 📜logger.ts // definition for Winston logger
+┃ ┗ 📜Timer.ts // a timer class that can be used to keep track of match time
+┗ 📂global // contains the global files that are copied over from the root directory when the server is compiled
+```
+
 ## Client
 
-Core packages: React, React-Redux, Less, and Antd
+Core packages: React, React-Redux, Plotly, Less, and Antd
 
 ## Launcher
 
