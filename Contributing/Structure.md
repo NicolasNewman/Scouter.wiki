@@ -46,6 +46,55 @@ The file structure of the server module is outlined below:
 
 Core packages: React, React-Redux, Plotly, Less, and Antd
 
+The client in essence is the webpage that is sent to the user. The site is created with React to allow for a modular, component-based design. React-Redux and React-Router are integrated alongside React to each allow for consistent, clear data transfer and page navigation. The stylesheets are handled with less to allow each component to have its own corresponding stylesheet, along with keeping the CSS cleaner.
+
+### Client Structure
+
+Each React component used to build the site are stored in the `components/` directory. `components/RouterComponents/` contains each page of the application that the user can navigate to (in reality it's a single page and components are merely swapped with the Router). `components/Grid` is a custom implementation of CSS Grid as a React component. The remaining files in the root directory are core components that are utilized no matter which page you are on.
+
+The data transfer system that utilizes Redux uses a standard configuration with `actions/` `reducers/`, and `store/` in their own directorys. What these are in detail can be found [here](https://redux.js.org/introduction/core-concepts/)
+
+The file structure of the client module is outlined below:
+
+```js
+📦src
+ ┣ 📂actions // contains the Redux actions
+ ┣ 📂classes // contains utility classes
+ ┃ ┣ 📜RequestHandler.ts // handles making requests to the Express API
+ ┃ ┗ 📜socketController.ts // handles opening a socket with the server and communicating between the
+ ┣ 📂components
+ ┃ ┣ 📂Grid // contains a custom Grid component
+ ┃ ┣ 📂RouterComponents
+ ┃ ┃ ┣ 📂Admin
+ ┃ ┃ ┃ ┣ 📂AdminFormComponents // contains components used for the forms on the admin page
+ ┃ ┃ ┃ ┣ 📂AdminTabComponents // contains the components for each tab in the admin page
+ ┃ ┃ ┃ ┗ 📜Admin.tsx
+ ┃ ┃ ┣ 📂DataInput
+ ┃ ┃ ┃ ┣ 📂DataInputFormComponents // contains individual componentss for the data collection tab
+ ┃ ┃ ┃ ┗ 📜DataInput.tsx
+ ┃ ┃ ┣ 📂Debug // page used for debuging purposes and testing components
+ ┃ ┃ ┃ ┗ 📜Debug.tsx
+ ┃ ┃ ┣ 📂Visualize
+ ┃ ┃ ┃ ┣ 📂PlotComponents // contains Plotly component implementations for various types of charts
+ ┃ ┃ ┃ ┗ 📜Visualize.tsx
+ ┃ ┃ ┗ 📜Home.tsx // the component for the welcome page
+ ┃ ┣ 📜ComponentRouter.tsx // handles routing the user to the correct page via React-Router
+ ┃ ┣ 📜Header.tsx // component for the bar displayed at the top of the site
+ ┃ ┣ 📜Navigation.tsx // contains the links that trigger the router to go to their corresponding page
+ ┃ ┣ 📜ProtectedRoute.tsx // implementation for a route that is protected by a flag (ie isAdmin)
+ ┃ ┗ 📜Root.tsx // the root component that contains the overarching structure of the site
+ ┣ 📂constants
+ ┣ 📂containers // utilizes React-Redux to bind reducers to components
+ ┣ 📂entrypoints // contains the entrypoints for the application. Scouter is designed to only use one but the boilerplate had room for multiple
+ ┣ 📂global // contains the files that are copied over from the global directory
+ ┣ 📂helper // various helper files and ulities
+ ┣ 📂less // contains the stylesheets that are imported in the global less file
+ ┣ 📂reducers // contains the Redux reducers that map actions to functions
+ ┣ 📂store // contains the logic that binds the Redux reducers together to be injected into the site
+ ┣ 📂types // @deprecated
+ ┗ 📜app.global.less // the global stylesheet
+```
+
 ## Launcher
 
 Core packages: Electron, React, React-Redux, Antd
