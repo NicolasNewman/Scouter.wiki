@@ -12,9 +12,11 @@ Specific details of each module are listed below:
 
 Core packages: Express, SocketIO, and Mongoose
 
-The server is actually comprised of two seperate servers. One is controlled with Express and is the default that is accessed when a user enters in the URL with no port. This server uses Express to handle the routing. The routes are specifically involved with serving the compiled site and interfacing with the Database via a CRUD API. The other server, located on port 4000, is controlled with SocketIO and handles communication with specific connected users or communication from one user to another. Some of the functionality SocketIO handles is admin authentication, assigning users to their scouting target, and maintaining the time left in a match.
+The server is actually comprised of two seperate servers. One is controlled with Express and is the default that is accessed when a user enters in the URL with no port. This server uses Express to handle the routing. The routes are specifically involved with serving the compiled site and interfacing with the Database via a CRUD API. The other server, located on port 4000, is controlled with SocketIO and handles communication with specific connected users or communication from one user to another. Example functionality that SocketIO handles is admin authentication, assigning users to their scouting target, and maintaining the time left in a match.
 
 ### Server Structure
+
+The server is initialized and configured within the `srv/` folder. `models/`, `routes/`, and `controllers/` all handle the specific details of the Express and Mongoose integration. `models/` defines the structure of how data is stored in the database. Each file defines a specific [Schema](https://mongoosejs.com/docs/guide.html) for a document in the database. `routes/` contains the express [routers](https://expressjs.com/en/guide/routing.html) which defines the URLs to access the internal API. `controllers` contains the functions that a route on a router calls. As for SocketIO, all of the interactions are handled in `socket/`.
 
 The file structure of the server module is outlined below:
 
